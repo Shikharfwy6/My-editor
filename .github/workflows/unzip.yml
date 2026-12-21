@@ -1,0 +1,29 @@
+name: unzip
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Join 4 parts and unzip
+        run: |
+          cat project0.zip project1.zip project2.zip project3.zip > /tmp/project.zip
+          unzip -tq /tmp/project.zip
+          unzip -q /tmp/project.zip -d /tmp/x
+          cp -a /tmp/x/AbsentMotion-android/. .
+          rm -f project0.zip project1.zip project2.zip project3.zip .gitmodules
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git commit -m "Unzip project"
+          git push
