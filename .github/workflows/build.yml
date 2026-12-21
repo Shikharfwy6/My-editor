@@ -1,0 +1,54 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    container: debian:trixie
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+    steps:
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip xz-utils bzip2 python3 build-essential clang lld ninja-build openjdk-21-jdk-headless
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Get the missing submodules
+        run: |
+          git clone --depth 1 --branch v5.6.4 https://github.com/Comett1225/AbsentMotion.git /tmp/up
+          git -C /tmp/up submodule update --init --recursive --depth 1
+          for d in whisper.cpp ncnn FFamp; do
+            rm -rf "third_party/$d"
+            cp -a "/tmp/up/third_party/$d" "third_party/$d"
+          done
+
+      - name: Install the Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fsSL -o /tmp/tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q /tmp/tools.zip -d /tmp/tools
+          mv /tmp/tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.31.6" "ndk;30.0.16248370"
+
+      - name: Build Skia
+        run: |
+          chmod +x gradlew tools/*.sh
+          tools/build_skia.sh
+
+      - name: Build the APK
+        run: ./gradlew :app:assembleFossDebug --no-daemon
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apk
+          path: android/build/outputs/apk/foss/debug/*.apk
+          
