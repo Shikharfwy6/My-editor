@@ -120,6 +120,7 @@ private class Tab(@StringRes val label: Int, val icon: ImageVector)
 private val Tabs = listOf(
     Tab(R.string.add_tab_shape, ChromeIcons.ShapeTab), Tab(R.string.add_tab_media, ChromeIcons.MediaTab), Tab(R.string.add_tab_audio, ChromeIcons.AudioTab),
     Tab(R.string.add_tab_object_asset, ChromeIcons.ObjectTab), Tab(R.string.add_tab_template, ChromeIcons.TemplateTab),
+    Tab(R.string.add_tab_source, ChromeIcons.SourceTab),
     Tab(R.string.add_tab_tools, app.absentmotion.ui.home.HomeIcons.ToolsTab),
 )
 
@@ -181,7 +182,7 @@ internal val LocalSideLibrary = androidx.compose.runtime.compositionLocalOf { fa
 
 @Composable
 private fun TabPage(tab: Int, state: EditorState, library: AddLibrary) {
-    when (tab) { 0 -> ShapePages(state, Modifier.fillMaxSize()); 1 -> MediaTab(state, Modifier.fillMaxSize(), library); 3 -> ObjectPage(state, Modifier.fillMaxSize()); 4 -> TemplatePage(state, Modifier.fillMaxSize()); 5 -> ToolsPage(state, Modifier.fillMaxSize()); else -> AudioTab(state, Modifier.fillMaxSize(), library) }
+    when (tab) { 0 -> ShapePages(state, Modifier.fillMaxSize()); 1 -> MediaTab(state, Modifier.fillMaxSize(), library); 3 -> ObjectPage(state, Modifier.fillMaxSize()); 4 -> TemplatePage(state, Modifier.fillMaxSize()); 5 -> SourcePage(state, Modifier.fillMaxSize()); 6 -> ToolsPage(state, Modifier.fillMaxSize()); else -> AudioTab(state, Modifier.fillMaxSize(), library) }
 }
 
 internal fun Modifier.railSlide(count: Int, step: androidx.compose.ui.unit.Dp, pick: (Int) -> Unit): Modifier = pointerInput(count, step) {
