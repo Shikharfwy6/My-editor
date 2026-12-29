@@ -1129,6 +1129,9 @@
     <string name="add_tab_object_asset">ऑब्जेक्ट / एसेट</string>
     <string name="add_tab_template">टेम्पलेट</string>
     <string name="add_tab_tools">टूल्स</string>
+    <string name="add_tab_source">सोर्स</string>
+    <string name="source_add_agency">न्यूज़ एजेंसी जोड़ें</string>
+    <string name="source_remove_agency">यह एजेंसी हटाएँ?</string>
     <string name="add_quick_freehand_brush">फ्रीहैंड ब्रश</string>
     <string name="add_quick_pen_tool">पेन टूल</string>
     <string name="add_quick_text">टेक्स्ट</string>
