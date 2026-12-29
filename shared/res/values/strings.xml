@@ -1144,6 +1144,9 @@
     <string name="add_tab_object_asset">Object / Asset</string>
     <string name="add_tab_template">Template</string>
     <string name="add_tab_tools">Tools</string>
+    <string name="add_tab_source">Source</string>
+    <string name="source_add_agency">Add news agency</string>
+    <string name="source_remove_agency">Remove this agency?</string>
     <string name="add_quick_freehand_brush">Freehand Brush</string>
     <string name="add_quick_pen_tool">Pen Tool</string>
     <string name="add_quick_text">Text</string>
